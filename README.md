@@ -11,9 +11,15 @@
 
 **RAG-Powered Backend API for Ambo University Chatbot**
 
+Built with **Node.js** and **Express.js** • Powered by **@xenova/transformers** for semantic embeddings
+
 [Live Demo](https://hiriya-chat-bot.vercel.app) • [API Health Check](https://rag-server-production.up.railway.app/api/health) • [Documentation](#-api-documentation)
 
 </div>
+
+---
+
+> **Note:** This backend is built with **Node.js** and **Express.js** (JavaScript/ES6), not Python frameworks like FastAPI or Django. The RAG system uses `@xenova/transformers`, a JavaScript port of Hugging Face transformers that runs entirely in Node.js.
 
 ---
 
@@ -35,14 +41,15 @@
 
 ## ✨ Features
 
-- 🧠 **RAG (Retrieval-Augmented Generation)** - Semantic search powered by transformer embeddings
-- 🔍 **Hybrid Search** - Combines semantic and keyword search for accurate results
-- 📚 **Knowledge Base** - Comprehensive database of Ambo University information
-- 🎯 **Smart Context Retrieval** - Retrieves relevant context from university knowledge base
-- 🚀 **Fast & Efficient** - Optimized vector store for quick query responses
-- 🌐 **CORS Enabled** - Ready for frontend integration
-- 🏥 **Health Monitoring** - Built-in health check endpoint
-- 📊 **Source Attribution** - Returns sources with relevance scores
+- 🧠 **RAG (Retrieval-Augmented Generation)** - Semantic search powered by `Xenova/all-MiniLM-L6-v2` transformer model
+- 🔍 **Hybrid Search** - Combines vector similarity (cosine) and keyword matching for accurate results
+- 📚 **Knowledge Base** - Comprehensive JSON-based database of Ambo University Q&A information
+- 🎯 **Smart Context Retrieval** - Retrieves top-K relevant chunks from university knowledge base
+- 🚀 **Fast & Efficient** - In-memory vector store with optimized cosine similarity calculations
+- 🌐 **CORS Enabled** - Configured for Vercel frontend and local development
+- 🏥 **Health Monitoring** - Built-in health check endpoint with RAG initialization status
+- 📊 **Source Attribution** - Returns sources with relevance scores and metadata
+- ⚡ **ES6 Modules** - Modern JavaScript with native import/export syntax
 
 ---
 
@@ -204,8 +211,9 @@ Content-Type: application/json
     }
   ],
   "stats": {
-    "totalChunks": 150,
-    "vectorDimensions": 384
+    "chunks": 150,
+    "indexed": true,
+    "dimensions": 384
   },
   "processedAt": "2024-01-15T10:30:00.000Z"
 }
@@ -264,13 +272,24 @@ GET /
 
 ## 🛠️ Tech Stack
 
+### Backend Framework
 | Technology | Purpose | Version |
 |------------|---------|---------|
-| **Node.js** | Runtime Environment | 18+ |
-| **Express.js** | Web Framework | 4.18.2 |
-| **@xenova/transformers** | Embedding Generation | Latest |
+| **Node.js** | JavaScript Runtime Environment | 18+ |
+| **Express.js** | Web Framework & API Server | 4.18.2 |
 | **CORS** | Cross-Origin Resource Sharing | 2.8.5 |
-| **UUID** | Unique Identifiers | Latest |
+
+### AI/ML Libraries
+| Technology | Purpose | Details |
+|------------|---------|---------|
+| **@xenova/transformers** | Transformer Models for Embeddings | Uses `Xenova/all-MiniLM-L6-v2` model |
+| **Custom Vector Store** | Semantic Search & Similarity | Cosine similarity with hybrid search |
+
+### Core Features
+- **ES6 Modules** - Modern JavaScript imports/exports
+- **In-Memory Vector Store** - Fast semantic search without external DB
+- **Hybrid Search** - Combines vector similarity + keyword matching
+- **384-Dimensional Embeddings** - High-quality semantic representations
 
 ---
 
